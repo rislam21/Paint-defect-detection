@@ -1,0 +1,15 @@
+# Data and training outputs (too large for GitHub)
+dataset/
+runs/
+*.zip
+*.pt
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+.DS_Store
+Thumbs.db
