@@ -10,11 +10,13 @@ Run:  python scripts/shrink_dataset.py
 Requires: pip install pillow   (you already have numpy/opencv, pillow is light)
 """
 
+import os
 from pathlib import Path
 from PIL import Image
 import shutil
 
-BASE = Path(r"C:\Users\Dell7520\Desktop\Paint defect detection\dataset")
+# Dataset folder: set the PAINT_DATA_DIR environment variable, or put the data in ./dataset
+BASE = Path(os.environ.get("PAINT_DATA_DIR", Path(__file__).resolve().parents[1] / "dataset"))
 SRC  = BASE / "merged_dataset"
 OUT  = BASE / "merged_dataset_small"
 MAXSIDE = 640

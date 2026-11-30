@@ -1,5 +1,5 @@
 """
-merge_datasets.py  (paths pre-filled)
+merge_datasets.py
 -------------------------------------
 Merge the three datasets into ONE unified YOLO detection dataset (7 honest
 classes), remapping each source's class IDs, splitting train/valid/test,
@@ -13,12 +13,14 @@ Run LAST (after obb_to_hbb.py and mask_to_yolo.py):
   python scripts/merge_datasets.py
 """
 
+import os
 from pathlib import Path
 import shutil, random
 
 random.seed(42)
 
-BASE = Path(r"C:\Users\Dell7520\Desktop\Paint defect detection\dataset")
+# Dataset folder: set the PAINT_DATA_DIR environment variable, or put the data in ./dataset
+BASE = Path(os.environ.get("PAINT_DATA_DIR", Path(__file__).resolve().parents[1] / "dataset"))
 ROBOFLOW = BASE / "roboflow_hbb"          # from obb_to_hbb.py
 MAVECODD = BASE / "converted_drydock"     # from mask_to_yolo.py
 COATING  = BASE / "coating"               # already YOLO

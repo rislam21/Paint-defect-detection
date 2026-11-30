@@ -1,5 +1,5 @@
 """
-obb_to_hbb.py  (paths pre-filled for your machine)
+obb_to_hbb.py
 --------------------------------------------------
 Convert the Roboflow YOLOv8 OBB dataset (rotated boxes) into a standard YOLO
 detection dataset (horizontal boxes). Reads roboflow_obb/, writes roboflow_hbb/.
@@ -7,10 +7,12 @@ detection dataset (horizontal boxes). Reads roboflow_obb/, writes roboflow_hbb/.
 Run:  python scripts/obb_to_hbb.py
 """
 
+import os
 from pathlib import Path
 import shutil
 
-BASE = Path(r"C:\Users\Dell7520\Desktop\Paint defect detection\dataset")
+# Dataset folder: set the PAINT_DATA_DIR environment variable, or put the data in ./dataset
+BASE = Path(os.environ.get("PAINT_DATA_DIR", Path(__file__).resolve().parents[1] / "dataset"))
 SRC  = BASE / "roboflow_obb"
 OUT  = BASE / "roboflow_hbb"
 SPLITS = ["train", "valid", "test"]

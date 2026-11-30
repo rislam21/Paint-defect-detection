@@ -1,5 +1,5 @@
 """
-verify_boxes.py  (paths pre-filled)
+verify_boxes.py
 -----------------------------------
 Draw the YOLO boxes from mask_to_yolo.py back onto the raw images so you can
 visually confirm boxes land on corrosion, not painted text / fittings.
@@ -10,9 +10,11 @@ Requires: pip install opencv-python
 """
 
 import cv2
+import os
 from pathlib import Path
 
-BASE = Path(r"C:\Users\Dell7520\Desktop\Paint defect detection\dataset")
+# Dataset folder: set the PAINT_DATA_DIR environment variable, or put the data in ./dataset
+BASE = Path(os.environ.get("PAINT_DATA_DIR", Path(__file__).resolve().parents[1] / "dataset"))
 OUT  = BASE / "converted_drydock"
 IMG_DIR, LBL_DIR = OUT / "images", OUT / "labels"
 PREV = OUT / "preview"

@@ -1,5 +1,5 @@
 """
-mask_to_yolo.py  (paths pre-filled; processes BOTH HiRes and LoRes)
+mask_to_yolo.py  (processes both HiRes and LoRes)
 -------------------------------------------------------------------
 Convert the MaVeCoDD segmentation masks (raw image + *_label image where defect
 pixels are colored and background is black) into YOLO detection labels.
@@ -13,10 +13,12 @@ Requires: pip install opencv-python numpy
 
 import cv2
 import numpy as np
+import os
 from pathlib import Path
 import shutil
 
-BASE = Path(r"C:\Users\Dell7520\Desktop\Paint defect detection\dataset")
+# Dataset folder: set the PAINT_DATA_DIR environment variable, or put the data in ./dataset
+BASE = Path(os.environ.get("PAINT_DATA_DIR", Path(__file__).resolve().parents[1] / "dataset"))
 MAVE = BASE / "mavecodd"
 OUT  = BASE / "converted_drydock"
 
